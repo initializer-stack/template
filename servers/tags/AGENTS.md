@@ -1,7 +1,7 @@
 # Tags 서버
 
 키워드 → 태그 규칙을 관리하고(HTTP, admin 앱), 메모 내용에 맞는 태그를 준다(gRPC `TagService/Suggest`, notes 가 메모를 저장하기 전에 부른다).
-FastAPI · Python 3.12 · uv. HTTP :8002 · gRPC :9002 (같은 프로세스, gRPC 는 lifespan 에서 띄운다), DB 는 Postgres(psycopg 3 · 연결 풀).
+FastAPI · Python 3.15 · uv 0.13.12. HTTP :8002 · gRPC :9002 (같은 프로세스, gRPC 는 lifespan 에서 띄운다), DB 는 Postgres(psycopg 3 · 연결 풀).
 레포 전체 규칙은 루트 `AGENTS.md`, 이 파일이 이 서버에서는 우선한다.
 
 ## 구조

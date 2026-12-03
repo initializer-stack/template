@@ -15,7 +15,7 @@ pnpm format        # 모든 패키지의 format
 pnpm --filter @app/<패키지> <스크립트>   # 하나만. 예: @app/activity dev, @app/admin dev, @app/mobile ios, @app/desktop start
 ```
 
-필요한 도구: Node 24(`.nvmrc`) · pnpm 12 · Docker(compose v2.20+), activity 는 Java 25, tags 는 uv(Python 3.12), templates 는 Go 1.25(`go.mod`), desktop 은 Rust(`rust-toolchain.toml` 이
+필요한 도구: Node 26(`.nvmrc`) · pnpm 12 · Docker(compose v2.20+), activity 는 Java 25, tags 는 uv 0.13(Python 3.15), templates 는 Go 1.27(`go.mod`), desktop 은 Rust(`rust-toolchain.toml` 이
 버전을 고정, rustup 이 처음에 받는다).
 
 ## 포트

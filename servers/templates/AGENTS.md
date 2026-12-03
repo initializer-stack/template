@@ -1,7 +1,7 @@
 # Templates 서버
 
 템플릿(이름 · 내용) CRUD. 다른 서버를 부르지 않고, 다른 서버도 이 서버를 부르지 않는다(clients 없음, gRPC 없음).
-Go 1.25 · Huma v2(코드에서 OpenAPI 3.1 · 입력 검증, `humago` 로 표준 `net/http` ServeMux 위에) · pgx v5 · goose v3. HTTP :8003.
+Go 1.27 · Huma v2(코드에서 OpenAPI 3.1 · 입력 검증, `humago` 로 표준 `net/http` ServeMux 위에) · pgx v5 · goose v3. HTTP :8003.
 DB 는 Postgres(`docker/docker-compose.middleware.yaml`, 먼저 루트에서 `pnpm infra`).
 레포 전체 규칙은 루트 `AGENTS.md`, 이 파일이 이 서버에서는 우선한다.
 
@@ -49,8 +49,8 @@ docker build .    # 이미지 (이 폴더에서)
 - Huma 기본값을 공통 규칙에 맞춘 곳:
   - `huma.NewError` 를 `api/errors.go` 의 `init` 에서 바꾼다. 4xx(404 · 405 빼고: 422 · 413 · 415 …)는 400, 5xx 는 502, 본문은 `*support.Error`(problem+json 아님). `support.Error` 의 `ContentType` 이 응답 헤더를 정한다.
   - 모르는 필드: Huma 는 struct 스키마마다 `additionalProperties: false` 로 거절한다. `New()` 가 등록이 끝난 뒤 모든 스키마의 `AdditionalProperties` 를 비워 받게 하고, struct 에 없는 필드는 버려진다.
-    키 이름은 대소문자까지 맞춘다: `Name` 은 `name` 이 아니라 모르는 필드다. Huma 는 검증도 구조체에 넣기도 encoding/json 처럼 대소문자 없이 맞추는 게 기본이라
-    `huma.ValidateStrictCasing = true` 와 `exactJSON`(구조체에 넣을 때 이름이 똑같은 키만) 둘 다 둔다(`api/server.go`). 한쪽만 바꾸면 검증한 값과 저장하는 값이 갈린다.
+    POST · PUT 에 쓰는 `jsonBodyAPI` 는 Huma 가 요청을 검증하고 구조체에 넣을 때 모두 입력 스키마의 속성 이름과 정확히 일치하는 키만 전달한다.
+    `name` 과 `Name` 이 함께 오면 `name` 의 값을 검증하고 저장한다.
     `_ struct{} \`additionalProperties:"true"\`` 를 쓰지 않는 것은 문서에 `true` 가 적혀 클라이언트 타입에 `[key: string]: unknown` 이 붙기 때문이다(비우면 tags 문서처럼 적지 않는다).
   - 문서 · 스키마 경로(`/openapi` · `/docs` · `/schemas`)와 응답에 `$schema` 를 넣는 기본 훅을 끈다(`config.CreateHooks = nil`).
   - 오퍼레이션이 없는 요청은 Huma 를 거치지 않는다. 문서의 경로마다 메서드 없는 패턴(405)과 `/`(404)를 ServeMux 에 등록한다. ServeMux 는 메서드가 붙은 패턴을 먼저 고른다.
@@ -59,7 +59,7 @@ docker build .    # 이미지 (이 폴더에서)
 - DB 연결은 `PGHOST` · `PGPORT` · `PGDATABASE`(기본 `templates`) · `PGUSER` · `PGPASSWORD` (`storage/db.go`). 쿼리는 pgx 의 `$1` 바인딩, 행은 `pgx.RowToStructByPos` 로 struct 에.
 - 표는 `migrations/` 의 SQL 로만 바꾼다(goose, 기록은 `goose_db_version` 표). 서버 · 테스트가 listen 전에 `storage.Migrate` 로 적용한다. 파일은 embed 로 바이너리에 들어가니 이미지에 따로 복사하지 않는다.
   적용된 파일은 고치지 않고 새 번호(`0002_<이름>.sql`)를 더한다. `0001_templates.sql` 은 예시 하나(`회의록`)를 넣는다(tags 의 예시 규칙이 회의 · 할 일 에 태그를 매긴다).
-- 의존성은 `go.mod` 의 `go 1.25` 를 지키는 버전으로 고른다(goose v3.28 부터는 Go 1.26 이 필요하다). 올릴 때 `GOTOOLCHAIN=local go get <모듈>@<버전>`.
+- 의존성은 `go.mod` 에 적힌 Go 버전에서 `GOTOOLCHAIN=local go get <모듈>@<버전>` 으로 올린다.
 
 ## 계약
 

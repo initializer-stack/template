@@ -30,7 +30,9 @@ def install(app: FastAPI) -> None:
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, e: HTTPException):
-        message = {404: 'not found', 405: 'method not allowed'}.get(e.status_code, str(e.detail))
+        # FastAPI 의 HTTPException 은 Starlette 의 타입과 달리 detail 에 JSON 객체도 받는다.
+        detail: object = e.detail
+        message = {404: 'not found', 405: 'method not allowed'}.get(e.status_code, str(detail))
         return JSONResponse({'error': message}, status_code=e.status_code, headers=e.headers)
 
     @app.exception_handler(Exception)

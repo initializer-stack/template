@@ -32,13 +32,13 @@
 
 ### 들어 있는 것
 
-- **서버:** notes(메모, Node 24 · zod · Connect-ES), tags(태그, FastAPI · uv · pyrefly), activity(활동 기록, Spring Boot 4.1 · Java 25), templates(메모 템플릿, Go · Huma · pgx · goose)
+- **서버:** notes(메모, Node 26 · zod · Connect-ES), tags(태그, FastAPI · uv · pyrefly), activity(활동 기록, Spring Boot 4.2 · Java 25), templates(메모 템플릿, Go · Huma · pgx · goose)
 - **클라이언트:** web(React) · admin(Vue) · site(Next) · lite(순수 TS), mobile(Expo), desktop(Tauri). 모두 `@app/client` 로 서버를 부릅니다.
 - **인프라 · CI:** `docker/` 의 Postgres 와 전체 스택 compose, 서버 · 웹 앱 Dockerfile, 로컬과 같은 명령을 돌리는 GitHub Actions
 
 ## 시작하기
 
-필요한 도구는 Node 24 · pnpm 12 · Docker · Java 25(activity) · uv(tags) · Go 1.25(templates) 입니다. desktop 은 Rust 가 더 필요합니다.
+필요한 도구는 Node 26 · pnpm 12 · Docker · Java 25(activity) · uv 0.13(tags) · Go 1.27(templates) 입니다. desktop 은 Rust 가 더 필요합니다.
 
 ```bash
 pnpm install

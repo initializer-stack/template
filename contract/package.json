@@ -11,11 +11,11 @@
     "gen:types": "for f in openapi/*.json; do openapi-typescript \"$f\" -o \"${f%.json}.ts\"; done"
   },
   "dependencies": {
-    "@bufbuild/protobuf": "^2.16.0"
+    "@bufbuild/protobuf": "^2.17.0"
   },
   "devDependencies": {
-    "@bufbuild/buf": "^1.74.0",
-    "@bufbuild/protoc-gen-es": "^2.16.0",
+    "@bufbuild/buf": "^1.75.0",
+    "@bufbuild/protoc-gen-es": "^2.17.0",
     "openapi-typescript": "^7.13.0",
     "typescript": "catalog:ts6"
   }

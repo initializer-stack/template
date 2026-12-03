@@ -2,7 +2,7 @@ import io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension
 import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
-	id("org.springframework.boot") version "4.1.1" apply false
+	id("org.springframework.boot") version "4.2.0" apply false
 	id("io.spring.dependency-management") version "1.1.7" apply false
 	id("com.google.protobuf") version "0.9.6" apply false
 	// format: ./gradlew format, 검사: checkFormat (Spring 코드 스타일, 탭)

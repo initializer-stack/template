@@ -28,10 +28,9 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-grpc-server")
 
 	testImplementation("org.springframework.boot:spring-boot-starter-grpc-server-test")
-	testImplementation("org.springframework.boot:spring-boot-restclient")
 	testImplementation("org.springframework.boot:spring-boot-resttestclient")
 	// openapi 문서(OpenApiExport → contract/openapi/activity.json)를 뽑을 때만. 운영 앱에는 넣지 않는다
-	testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.1.1")
+	testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.1")
 }
 
 // pnpm gen: 실제 서버가 내는 openapi 문서 → contract/openapi/activity.json

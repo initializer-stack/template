@@ -1,7 +1,7 @@
 # Notes 서버
 
 메모 CRUD. 앱이 `/api/notes` 로 바로 부른다. 메모를 쓰기 전에 tags 서버에서 태그를 받고, 쓴 뒤 activity 서버에 기록한다(둘 다 gRPC 클라이언트).
-Node 24 가 `.ts` 를 빌드 없이 직접 실행한다. 런타임 의존성은 zod · Connect-ES(gRPC 클라이언트) · postgres(postgres.js) · node-pg-migrate(+ pg, 마이그레이션만). HTTP :8000, gRPC 서버는 없다.
+Node 26이 `.ts` 를 빌드 없이 직접 실행한다. 런타임 의존성은 zod · Connect-ES(gRPC 클라이언트) · postgres(postgres.js) · node-pg-migrate(+ pg, 마이그레이션만). HTTP :8000, gRPC 서버는 없다.
 DB 는 Postgres(`docker/docker-compose.middleware.yaml`, 먼저 루트에서 `pnpm infra`).
 레포 전체 규칙은 루트 `AGENTS.md`, 이 파일이 이 서버에서는 우선한다.
 
