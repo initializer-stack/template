@@ -1,7 +1,7 @@
 # Activity 서버
 
 활동 기록: 다른 서버(notes)가 gRPC `ActivityService/Record` 로 남기고, 앱(admin)이 HTTP `GET /api/activity` 로 본다.
-Spring Boot 4.1 · Java 25 · Gradle 멀티 모듈. HTTP :8001 · gRPC :9001, DB 는 Postgres(`docker/docker-compose.middleware.yaml`, 먼저 `pnpm infra`).
+Spring Boot 4.2 · Java 25 · Gradle 멀티 모듈. HTTP :8001 · gRPC :9001, DB 는 Postgres(`docker/docker-compose.middleware.yaml`, 먼저 `pnpm infra`).
 레포 전체 규칙은 루트 `AGENTS.md`, 이 파일이 이 서버에서는 우선한다. 명령은 이 폴더에서 돈다.
 
 ## 구조
@@ -40,6 +40,7 @@ settings.gradle.kts               # 모듈 목록 (모듈을 더하면 include)
 Dockerfile                        # 이미지 (.dockerignore 가 build · .gradle 을 뺀다)
 core/core-api/src/test/java/app/
 ├── CoreApiTest.java · CleanDatabase.java  # 공통 설정: 랜덤 포트 HTTP · gRPC, 테스트 DB(activity_test), 테스트 앞뒤로 TRUNCATE
+├── ApiTestClient.java            # RestTestClient 로 요청을 보내고 ResponseEntity 를 반환
 ├── OpenApiExport.java            # pnpm gen: 실제 서버를 띄워 contract/openapi/activity.json (DB 없이)
 ├── {resource}/{METHOD}_specs.java   # activity/GET_specs (경로 변수는 하위 패키지: activity/id/GET_specs)
 └── grpc/{service}/{Rpc}_specs.java  # grpc/activityservice/Record_specs (패키지는 소문자)
@@ -79,7 +80,7 @@ docker build --build-context workspace=../.. .   # 이미지 (이 폴더에서)
 ## 계약
 
 - springdoc 이 컨트롤러 · record · Bean Validation(`@NotNull` = required, `@Size` = maxLength)에서 문서를 만든다.
-- springdoc 은 **테스트 의존성**이다. 운영 앱에는 문서 경로가 없고, `OpenApiExport` 가 실제 서버를 랜덤 포트에 띄워 `/v3/api-docs` 를 받아 쓴다.
+- springdoc 은 **테스트 의존성**이다. 운영 앱에는 문서 경로가 없고, `OpenApiExport` 가 실제 서버를 랜덤 포트에 띄워 `ApiTestClient` 로 `/v3/api-docs` 를 받아 쓴다.
   `@CoreApiTest` 를 쓰지 않고 Flyway 를 꺼서 DB 없이 돈다(`pnpm typecheck` 도 gen 을 먼저 돌린다).
 - 같은 단순 클래스명 둘은 springdoc 이 **경고 없이 하나로 덮어쓴다**. DTO 는 `{도메인}{역할}`(`Activity` · `ActivityList`, 저장소 행은 `ActivityEntity`)처럼 서버 안에서 유일하게.
 - 응답 record 도 필드에 `@NotNull` 을 붙여야 문서에서 required 다(원시 타입 `long` 도). `OffsetDateTime` 은 `string`(date-time).
@@ -96,8 +97,8 @@ docker build --build-context workspace=../.. .   # 이미지 (이 폴더에서)
 
 ## 테스트
 
-- `@CoreApiTest`: `RANDOM_PORT` + `TestRestTemplate`, gRPC 포트 0, 테스트 DB `activity_test`(운영과 같은 Postgres), `CleanDatabase` 가 테스트 앞뒤로 모든 표를 `TRUNCATE` 한다(Flyway 이력은 둔다).
-  서버는 다른 스레드라 `@Transactional` rollback 을 가정하지 않는다.
+- `@CoreApiTest` 는 HTTP · gRPC 서버를 랜덤 포트로 띄운다. `@AutoConfigureRestTestClient` 가 설정한 `RestTestClient` 를 `@Import(ApiTestClient.class)` 로 등록한 테스트 클라이언트가 주입받는다.
+- 테스트 DB 는 `activity_test`(운영과 같은 Postgres)다. 서버가 다른 스레드에서 커밋하므로 `CleanDatabase` 가 테스트 앞뒤로 Flyway 이력을 제외한 모든 표를 `TRUNCATE` 한다.
 - 파일 `core/core-api/src/test/java/app/activity/GET_specs.java`, 경로 변수 `{id}` 는 하위 패키지(`app/activity/id/GET_specs.java`),
   gRPC 는 `app/grpc/activityservice/Record_specs.java`(Java 패키지는 소문자).
   `@DisplayName("GET /api/activity")` · `@DisplayName("/app.activity.v1.ActivityService/Record")`, 메서드 `void 기록을_최근_것부터_반환한다()`.

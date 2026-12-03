@@ -15,7 +15,7 @@ template/
 │   └── gen/                          # proto 의 TS 코드 (@app/contract/gen/..., 직접 고치지 않음)
 ├── servers/                  # 서버 하나 = 폴더 하나, 이름은 맡은 일. 서버마다 자기 언어 · API · 도구를 갖는다
 │   ├── notes/                # 메모, 저장할 때 tags · activity 를 부른다 — Node 24 · zod · Connect-ES (:8000)
-│   ├── activity/             # 활동 기록 — Spring Boot 4.1 · Java 25 · Gradle 멀티 모듈 (:8001 · gRPC :9001)
+│   ├── activity/             # 활동 기록 — Spring Boot 4.2 · Java 25 · Gradle 멀티 모듈 (:8001 · gRPC :9001)
 │   ├── tags/                 # 태그 규칙 · 태그 매기기 — FastAPI · Python 3.12 · uv (:8002 · gRPC :9002)
 │   └── templates/            # 메모 템플릿 — Go 1.25 · Huma v2 · pgx v5 · goose v3 (:8003)
 ├── clients/                  # 앱 여섯과 공용 API 클라이언트. lint · format 설정은 클라이언트 전체가 하나
