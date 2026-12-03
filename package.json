@@ -2,7 +2,7 @@
   "name": "initializer-stack",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "pnpm infra && pnpm --filter @app/notes --filter @app/tags --filter @app/activity --filter @app/templates --filter @app/web --parallel dev",
     "test": "pnpm infra && pnpm -r test",

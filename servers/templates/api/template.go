@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"net/http"
+	"reflect"
 
 	"github.com/danielgtaylor/huma/v2"
 
@@ -49,7 +50,11 @@ func registerTemplates(api huma.API) {
 		return out, nil
 	})
 
-	huma.Register(api, huma.Operation{
+	inputAPI := jsonBodyAPI{
+		API:    api,
+		schema: api.OpenAPI().Components.Schemas.Schema(reflect.TypeFor[TemplateInput](), false, ""),
+	}
+	huma.Register(inputAPI, huma.Operation{
 		OperationID:   "createTemplate",
 		Method:        http.MethodPost,
 		Path:          "/api/templates",
@@ -64,7 +69,7 @@ func registerTemplates(api huma.API) {
 		return &templateBody{Template(t)}, nil
 	})
 
-	huma.Register(api, huma.Operation{
+	huma.Register(inputAPI, huma.Operation{
 		OperationID:  "updateTemplate",
 		Method:       http.MethodPut,
 		Path:         "/api/templates/{id}",

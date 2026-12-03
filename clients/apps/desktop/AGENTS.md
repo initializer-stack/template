@@ -35,5 +35,5 @@ pnpm typecheck · lint · format
 - 창이 `tauri://` 출처라 브라우저 fetch 는 CORS 에 막힌다. Rust 쪽 `tauri-plugin-http` 의 fetch 를
   `createClient<notes.paths>({ base: 'http://127.0.0.1:8000', fetch })` 로 넘긴다(notes 를 직접).
 - 부를 수 있는 URL 은 `src-tauri/capabilities/default.json` 의 허용 목록이다(지금은 notes `http://127.0.0.1:8000/*` 하나). 서버 주소를 바꾸면 `src/main.ts` 와 같이 바꾼다.
-- Rust 버전은 `rust-toolchain.toml` 로 이 앱에만 고정한다(Tauri 2.12 는 1.95+, rustup 이 처음에 받는다).
+- Rust 버전은 `rust-toolchain.toml` 로 이 앱에만 고정한다(rustup 이 처음에 받는다).
 - 창은 화면에 뜨므로 사용자가 말할 때만 띄운다.

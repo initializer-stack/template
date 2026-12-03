@@ -1,6 +1,6 @@
 # 컨텍스트는 이 폴더, 저장소 루트는 workspace (contract/proto 에서 gRPC 코드를 만든다): docker build --build-context workspace=../.. .
-FROM python:3.12-slim AS base
-COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /bin/
+FROM python:3.15-slim AS base
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /bin/
 # 이미지의 Python 을 쓴다 (uv 가 따로 받지 않게)
 ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy
 WORKDIR /src/servers/tags
